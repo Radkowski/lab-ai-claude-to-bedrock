@@ -1,0 +1,75 @@
+{
+  "inferenceProvider": "gateway",
+  "inferenceGatewayBaseUrl": "https://<gateway-id>.gateway.bedrock-agentcore.eu-west-1.amazonaws.com/inference",
+  "inferenceCredentialKind": "external-idp",
+  "inferenceIdpAuthFlow": "browser",
+  "inferenceIdpOidc": {
+    "clientId": "<client-id>",
+    "issuer": "https://login.microsoftonline.com/<tenant-id>/v2.0",
+    "bearerTokenType": "id_token",
+    "redirectHost": "127.0.0.1"
+  },
+  "modelDiscoveryEnabled": true,
+  "inferenceModels": [
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-sonnet-5-5",
+      "labelOverride": "Claude Sonnet 5.5 (EU)",
+      "anthropicFamilyTier": "sonnet",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-opus-5-5",
+      "labelOverride": "Claude Opus 5.5 (EU)",
+      "anthropicFamilyTier": "opus",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-haiku-5-5",
+      "labelOverride": "Claude Haiku 5.5 (EU)",
+      "anthropicFamilyTier": "haiku",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-opus-4-8",
+      "labelOverride": "Claude Opus 4.8 (EU)",
+      "anthropicFamilyTier": "opus",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-opus-4-7",
+      "labelOverride": "Claude Opus 4.7 (EU)",
+      "anthropicFamilyTier": "opus",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-opus-4-6-v1",
+      "labelOverride": "Claude Opus 4.6 (EU)",
+      "anthropicFamilyTier": "opus",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-sonnet-4-6",
+      "labelOverride": "Claude Sonnet 4.6 (EU)",
+      "anthropicFamilyTier": "sonnet",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-opus-4-5-20251101-v1:0",
+      "labelOverride": "Claude Opus 4.5 (EU)",
+      "anthropicFamilyTier": "opus",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "labelOverride": "Claude Haiku 4.5 (EU)",
+      "anthropicFamilyTier": "haiku",
+      "supports1m": false
+    },
+    {
+      "name": "bedrock-runtime/arn:aws:bedrock:eu-west-1:123456789012:inference-profile/eu.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "labelOverride": "Claude Sonnet 4.5 (EU)",
+      "anthropicFamilyTier": "sonnet",
+      "supports1m": false
+    }
+  ]
+}
