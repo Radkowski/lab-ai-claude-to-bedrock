@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="UC2-Desktop-title UC2-Desktop-desc" id="UC2-Desktop-root">
+<title id="UC2-Desktop-title">Claude Desktop → Bedrock Mantle</title>
+<desc id="UC2-Desktop-desc">Desktop sends prompts directly to Mantle using either a pasted Bedrock API key or a bearer token returned by a local helper.</desc>
+<defs>
+<style>#UC2-Desktop-root text { font-family:Geist,system-ui,sans-serif;fill:#1a2744 }
+      #UC2-Desktop-root .mono { font-family:'Geist Mono',ui-monospace,monospace;fill:#4a6285 }</style>
+<marker id="UC2-Desktop-arrow-default" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/>
+</marker>
+<marker id="UC2-Desktop-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+</marker>
+<marker id="UC2-Desktop-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/>
+</marker>
+</defs>
+<rect width="1280" height="720" fill="#f4f7fb"/>
+<text x="40" y="44" font-size="10" text-anchor="start" class="mono" font-weight="400">UC2-DESKTOP / ARCHITECTURE</text>
+<text x="40" y="84" font-size="28" text-anchor="start" class="" font-weight="600">Claude Desktop → Bedrock Mantle</text>
+<rect x="40" y="132" width="700" height="508" rx="8" fill="none" stroke="#b7c3d4" stroke-dasharray="4,4"/>
+<text x="56" y="156" font-size="10" text-anchor="start" class="mono" font-weight="400">MACOS WORKSTATION</text>
+<rect x="800" y="132" width="440" height="508" rx="8" fill="none" stroke="#b7c3d4" stroke-dasharray="4,4"/>
+<text x="816" y="156" font-size="10" text-anchor="start" class="mono" font-weight="400">AWS · IDENTITY AND MANAGED INFERENCE</text>
+<path d="M 880 240 H 680" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#UC2-Desktop-arrow-default)"/>
+<rect x="744.0" y="216" width="72.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="780" y="228" font-size="8" text-anchor="middle" class="mono" font-weight="400">SSO SESSION</text>
+<path d="M 560 280 V 360" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#UC2-Desktop-arrow-default)"/>
+<rect x="592.0" y="308" width="72.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="628" y="320" font-size="8" text-anchor="middle" class="mono" font-weight="400">CREDENTIALS</text>
+<path d="M 560 440 V 520" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#UC2-Desktop-arrow-default)"/>
+<rect x="600.0" y="468" width="56.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="628" y="480" font-size="8" text-anchor="middle" class="mono" font-weight="400">B: TOKEN</text>
+<path d="M 320 400 H 360 Q 368 400 368 408 V 532 Q 368 540 376 540 H 440" fill="none" stroke="#3d4f72" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#UC2-Desktop-arrow-default)"/>
+<rect x="372.0" y="496" width="48.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="396" y="508" font-size="8" text-anchor="middle" class="mono" font-weight="400">A: KEY</text>
+<path d="M 320 580 H 440" fill="none" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#UC2-Desktop-arrow-accent)"/>
+<rect x="356.0" y="556" width="48.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="380" y="568" font-size="8" text-anchor="middle" class="mono" font-weight="400">PROMPT</text>
+<path d="M 680 560 H 880" fill="none" stroke="#1b4f9c" stroke-width="1.2" marker-end="url(#UC2-Desktop-arrow-accent)"/>
+<rect x="744.0" y="536" width="72.0" height="16" rx="2" fill="#f4f7fb"/>
+<text x="780" y="548" font-size="8" text-anchor="middle" class="mono" font-weight="400">BEARER CALL</text>
+<g>
+<rect x="440" y="200" width="240" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="440" y="200" width="240" height="80" rx="6" fill="#e8eef5" stroke="#3d4f72" stroke-width="1.2"/>
+<text x="456" y="220" font-size="8" text-anchor="start" class="mono" font-weight="400">STORE</text>
+<text x="560.0" y="244" font-size="16" text-anchor="middle" class="" font-weight="600">AWS CLI + profile</text>
+<text x="560.0" y="264" font-size="10" text-anchor="middle" class="mono" font-weight="400">user signs in outside helper</text>
+</g>
+<g>
+<rect x="880" y="200" width="280" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="880" y="200" width="280" height="80" rx="6" fill="#edf0f5" stroke="#3d4f72" stroke-width="1.2"/>
+<text x="896" y="220" font-size="8" text-anchor="start" class="mono" font-weight="400">EXTERNAL</text>
+<text x="1020.0" y="244" font-size="16" text-anchor="middle" class="" font-weight="600">IAM Identity Center</text>
+<text x="1020.0" y="264" font-size="10" text-anchor="middle" class="mono" font-weight="400">AWS SSO role session</text>
+</g>
+<g>
+<rect x="80" y="360" width="240" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="360" width="240" height="80" rx="6" fill="#e8eef5" stroke="#3d4f72" stroke-width="1.2"/>
+<text x="96" y="380" font-size="8" text-anchor="start" class="mono" font-weight="400">INPUT</text>
+<text x="200.0" y="404" font-size="16" text-anchor="middle" class="" font-weight="600">A · Bedrock API key</text>
+<text x="200.0" y="424" font-size="10" text-anchor="middle" class="mono" font-weight="400">paste into Desktop</text>
+</g>
+<g>
+<rect x="440" y="360" width="240" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="440" y="360" width="240" height="80" rx="6" fill="#ffffff" stroke="#3d4f72" stroke-width="1.2"/>
+<text x="456" y="380" font-size="8" text-anchor="start" class="mono" font-weight="400">BACKEND</text>
+<text x="560.0" y="404" font-size="16" text-anchor="middle" class="" font-weight="600">B · Local helper</text>
+<text x="560.0" y="424" font-size="10" text-anchor="middle" class="mono" font-weight="400">mantle-desktop-helper</text>
+</g>
+<g>
+<rect x="80" y="540" width="240" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="80" y="540" width="240" height="80" rx="6" fill="#e8eef5" stroke="#3d4f72" stroke-width="1.2"/>
+<text x="96" y="560" font-size="8" text-anchor="start" class="mono" font-weight="400">INPUT</text>
+<text x="200.0" y="584" font-size="16" text-anchor="middle" class="" font-weight="600">User</text>
+<text x="200.0" y="604" font-size="10" text-anchor="middle" class="mono" font-weight="400">chat</text>
+</g>
+<g>
+<rect x="440" y="520" width="240" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="440" y="520" width="240" height="80" rx="6" fill="#1b4f9c" stroke="#1b4f9c" stroke-width="1.2" fill-opacity=".08"/>
+<text x="456" y="540" font-size="8" text-anchor="start" class="mono" font-weight="400">FOCAL</text>
+<text x="560.0" y="564" font-size="16" text-anchor="middle" class="" font-weight="600">Claude Desktop</text>
+<text x="560.0" y="584" font-size="10" text-anchor="middle" class="mono" font-weight="400">choose A or B credentials</text>
+</g>
+<g>
+<rect x="880" y="520" width="280" height="80" rx="6" fill="#f4f7fb"/>
+<rect x="880" y="520" width="280" height="80" rx="6" fill="#1b4f9c" stroke="#1b4f9c" stroke-width="1.2" fill-opacity=".08"/>
+<text x="896" y="540" font-size="8" text-anchor="start" class="mono" font-weight="400">FOCAL</text>
+<text x="1020.0" y="564" font-size="16" text-anchor="middle" class="" font-weight="600">Bedrock Mantle</text>
+<text x="1020.0" y="584" font-size="10" text-anchor="middle" class="mono" font-weight="400">/anthropic · Messages API</text>
+</g>
+<line x1="40" y1="664" x2="1240" y2="664" stroke="#b7c3d4"/>
+<path d="M 40 692 H 84" stroke="#1b4f9c" stroke-width="1.2"/>
+<text x="96" y="696" font-size="9" text-anchor="start" class="mono" font-weight="400">MODEL REQUEST</text>
+<path d="M 264 692 H 308" stroke="#3d4f72" stroke-dasharray="5,4" stroke-width="1.2"/>
+<text x="320" y="696" font-size="9" text-anchor="start" class="mono" font-weight="400">AUTH / SETUP / OPTIONAL ROUTE</text>
+<text x="644" y="696" font-size="10" text-anchor="start" class="mono" font-weight="400">A or B · helper receives no chat traffic</text>
+</svg>

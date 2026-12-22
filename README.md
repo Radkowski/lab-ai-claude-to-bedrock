@@ -1,6 +1,6 @@
 # Claude and Amazon Bedrock — compare configurations
 
-Choose a sign-in method and a client. Select a configuration name to see how a request reaches the model and open the setup guide.
+Choose a sign-in method and a client. Select a configuration name to see how a request reaches the model and open the setup guide. Select an architecture diagram to view it at full size.
 
 | Name | Description | Authentication method | Client application | Runtime | Connection | Additional components |
 |---|---|---|---|---|---|---|
@@ -12,6 +12,11 @@ Choose a sign-in method and a client. Select a configuration name to see how a r
 | [UC3-Desktop](#uc3-desktop) | Sign in with a work account on a Mac | Microsoft Entra ID (OIDC) | Claude Desktop | Bedrock Runtime | Via AWS AgentCore Gateway | Gateway IAM role and optional JSON template |
 
 ## UC1-CLI
+
+[![Claude Code uses temporary AWS SSO credentials to call Bedrock Runtime directly.](diagrams/UC1-CLI.svg)](diagrams/UC1-CLI.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -30,6 +35,8 @@ sequenceDiagram
     C-->>U: Display in terminal
 ```
 
+</details>
+
 Use this setup if you work in the terminal and have an AWS profile with access to models in Bedrock Runtime. Sign in with `aws sso login`, then select the same profile and your Bedrock region in Claude Code. Your Bedrock region can differ from your SSO sign-in region.
 
 Claude Code signs requests with temporary credentials for your AWS role. You do not need an additional script or gateway.
@@ -37,6 +44,11 @@ Claude Code signs requests with temporary credentials for your AWS role. You do 
 [Setup guide](UC1-CLI/README.md)
 
 ## UC1-Desktop
+
+[![Claude Desktop reads the AWS profile from Claude Code settings and calls Bedrock Runtime directly.](diagrams/UC1-Desktop.svg)](diagrams/UC1-Desktop.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -56,6 +68,8 @@ sequenceDiagram
     D-->>U: Display in chat
 ```
 
+</details>
+
 If you already use [UC1-CLI](#uc1-cli) on the same Mac, Claude Desktop can read the AWS profile and region from your Claude Code settings. Check the detected values, confirm them, and complete SSO sign-in in your browser if prompted.
 
 Desktop calls Bedrock Runtime directly. You can close the terminal once setup is complete. Select **Test connection** to make a short request to the model.
@@ -63,6 +77,11 @@ Desktop calls Bedrock Runtime directly. You can close the terminal once setup is
 [Setup guide](UC1-Desktop/README.md)
 
 ## UC2-CLI
+
+[![Claude Code uses AWS SSO and routes each request to Mantle or, in mixed mode, to Bedrock Runtime by model ID.](diagrams/UC2-CLI.svg)](diagrams/UC2-CLI.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -82,6 +101,8 @@ sequenceDiagram
     C-->>U: Display in terminal
 ```
 
+</details>
+
 Use this setup to access Mantle with AWS SSO. After signing in, run one of the [two startup scripts](UC2-CLI/README.md#5-choose-a-startup-script).
 
 - **Mantle only** — `start-mantle.sh` enables Mantle and disables Runtime.
@@ -92,6 +113,11 @@ Mixed mode requires separate IAM permissions for each API. The script sets the o
 [Setup guide](UC2-CLI/README.md)
 
 ## UC2-Desktop
+
+[![Claude Desktop calls Mantle directly with a Bedrock API key or a short-lived token from a local helper.](diagrams/UC2-Desktop.svg)](diagrams/UC2-Desktop.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -113,6 +139,8 @@ sequenceDiagram
     D-->>U: Display in chat
 ```
 
+</details>
+
 In Mantle mode, Claude Desktop does not use an AWS profile directly. Choose the authentication method your organization allows.
 
 - **Static API key** — Save an approved Bedrock API key in Desktop. This option works without the AWS CLI or Python.
@@ -123,6 +151,11 @@ The guides do not include the token generator or its installer. For option B, th
 [Setup guide](UC2-Desktop/README.md)
 
 ## UC3-CLI
+
+[![Claude Code sends an Entra ID token to AgentCore Gateway, which uses its IAM role to call Bedrock Runtime.](diagrams/UC3-CLI.svg)](diagrams/UC3-CLI.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -144,6 +177,8 @@ sequenceDiagram
     G-->>C: Display in terminal
 ```
 
+</details>
+
 Use this setup if your organization provides access to models through AWS AgentCore Gateway and you want to sign in to the CLI with Microsoft Entra ID. Start the sign-in flow when Claude Code opens or enter `/login`. After authentication, the browser redirects you to the CLI at `http://127.0.0.1/gateway-sign-in/callback`.
 
 The [model alias script](UC3-CLI/scripts/start-gateway.sh) sets the aliases and selects the initial model. The [managed settings script](UC3-CLI/scripts/start-gateway-managed.sh) uses the configuration deployed by IT. In both cases, the client sends an ID token to the gateway. The gateway checks the token’s audience (`aud`) and calls Runtime using its own IAM role.
@@ -151,6 +186,11 @@ The [model alias script](UC3-CLI/scripts/start-gateway.sh) sets the aliases and 
 [Setup guide](UC3-CLI/README.md)
 
 ## UC3-Desktop
+
+[![Claude Desktop sends an Entra ID token to AgentCore Gateway, which uses its IAM role to call Bedrock Runtime.](diagrams/UC3-Desktop.svg)](diagrams/UC3-Desktop.svg)
+
+<details>
+<summary>View the request sequence</summary>
 
 ```mermaid
 sequenceDiagram
@@ -173,6 +213,8 @@ sequenceDiagram
     G-->>D: Display in chat
 ```
 
+</details>
+
 In Claude Desktop on your Mac, select **Gateway** and **Identity provider sign-in (OIDC)**. Enter the gateway settings manually or fill in your organization’s details in a template and import it. Choose [10 EU profiles](UC3-Desktop/configs/claude-desktop-entra-gateway-eu-10.example.json) or [10 EU profiles plus Fable 5.2 Global](UC3-Desktop/configs/claude-desktop-entra-gateway-eu-10-plus-fable-global.example.json). Before using the global profile, review the [rules for data retention and processing outside the EU](UC3-Desktop/README.md#fable-global).
 
 Desktop receives the authorization code at `http://127.0.0.1/callback`. If the CLI and Desktop share an Entra ID app registration, register both redirect URIs. The gateway’s IAM role grants access to Runtime. To check access to a particular model, select it in a new chat and send a short test message.
@@ -185,4 +227,4 @@ Desktop receives the authorization code at `http://127.0.0.1/callback`. If the C
 
 ---
 
-Keep the guide folders together when downloading them so that links to images, scripts and configuration examples work. View the diagrams on GitHub or in a Markdown viewer that supports Mermaid.
+When downloading the guides, keep the `diagrams` folder alongside the six guide folders so that links to images, scripts and configuration examples work. View the request sequences on GitHub or in a Markdown viewer that supports Mermaid.
